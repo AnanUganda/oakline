@@ -1,7 +1,7 @@
 import { useState, useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import { ChevronDown, Leaf, ArrowRight, Star } from 'lucide-react';
+import { ChevronDown, Leaf, ArrowRight, Star, Sparkles } from 'lucide-react';
 import { FloatingHeader } from './components/FloatingHeader';
 import { MagneticButton } from './components/MagneticButton';
 import {
@@ -534,12 +534,29 @@ export default function App() {
               <a href="#process" className="hover:text-[var(--color-brand-text)] transition-colors">Process</a>
             </div>
           </div>
-          <div className="mt-12 pt-8 border-t border-[var(--color-brand-border)] flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-[var(--color-brand-text-muted)] font-medium">
-            <p>&copy; {new Date().getFullYear()} Oakline Landscaping. All rights reserved.</p>
+          <div className="mt-12 pt-8 border-t border-[var(--color-brand-border)] flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-[var(--color-brand-text-muted)] font-medium text-center sm:text-left">
+            <p className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+              <span>&copy; {new Date().getFullYear()} Oakline Landscaping. All rights reserved.</span>
+              <span className="hidden sm:inline">|</span>
+              <span>
+                Template by <a href="https://openbrands.studio" target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--color-brand-primary)] hover:opacity-80 transition-opacity underline decoration-[var(--color-brand-border)] underline-offset-4">Open Brands</a>
+              </span>
+            </p>
             <p>Premium Landscaping & Outdoor Living Design</p>
           </div>
         </div>
       </footer>
+
+      {/* Floating Open Brands Button */}
+      <a 
+        href="https://openbrands.studio" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 bg-[#161616] text-white px-5 py-3 rounded-full text-xs font-bold tracking-widest uppercase flex items-center gap-3 shadow-2xl border border-white/10 hover:bg-[#BFF549] hover:text-[#0D0D0D] hover:border-[#BFF549] transition-all duration-300 group hover:-translate-y-1"
+      >
+        <Sparkles className="w-4 h-4 text-[#BFF549] group-hover:text-[#0D0D0D] transition-colors" />
+        Built by Open Brands
+      </a>
     </div>
   );
 }
